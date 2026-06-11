@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Forecasting</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; color: #333; }
+  h1 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+  p.sub { text-align: center; color: #888; margin-bottom: 30px; font-size: 14px; }
+
+  .cards { display: flex; gap: 15px; margin-bottom: 30px; }
+  .card { flex: 1; background: #fff; border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .card .val { font-size: 26px; font-weight: bold; margin-bottom: 4px; }
+  .card .lbl { font-size: 13px; color: #888; }
+  .blue { color: #3498db; }
+  .green { color: #27ae60; }
+  .orange { color: #e67e22; }
+
+  section { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  section h2 { font-size: 16px; margin: 0 0 16px; color: #2c3e50; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f8f8f8; padding: 10px 12px; text-align: left; color: #555; font-weight: 600; border-bottom: 2px solid #eee; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; }
+  tr:last-child td { border-bottom: none; }
+  .best { color: #27ae60; font-weight: bold; }
+
+  .bar-bg { background: #eee; border-radius: 4px; height: 8px; }
+  .bar-fill { height: 8px; border-radius: 4px; background: #3498db; }
+
+  .forecast-row:hover { background: #fafafa; }
+  .peak td { color: #27ae60; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Sales Forecasting Report</h1>
+<p class="sub">Jun 2019 – Dec 2023 · 3 Models · 12-Month Outlook</p>
+
+<!-- KPI CARDS -->
+<div class="cards">
+  <div class="card">
+    <div class="val blue">$122K</div>
+    <div class="lbl">Avg Monthly Sales</div>
+  </div>
+  <div class="card">
+    <div class="val green">0.9445</div>
+    <div class="lbl">Best R² Score</div>
+  </div>
+  <div class="card">
+    <div class="val orange">$3,622</div>
+    <div class="lbl">Best RMSE</div>
+  </div>
+  <div class="card">
+    <div class="val blue">$1.59M</div>
+    <div class="lbl">2024 Forecast</div>
+  </div>
+</div>
+
+<!-- MODEL COMPARISON -->
+<section>
+  <h2>Model Comparison (Test Set)</h2>
+  <table>
+    <tr><th>Model</th><th>RMSE</th><th>MAE</th><th>R²</th></tr>
+    <tr>
+      <td>Linear Regression</td>
+      <td class="best">$3,622</td>
+      <td class="best">$3,133</td>
+      <td class="best">0.9445</td>
+    </tr>
+    <tr>
+      <td>Polynomial (deg=2)</td>
+      <td>$15,567</td>
+      <td>$12,590</td>
+      <td>-0.0246</td>
+    </tr>
+    <tr>
+      <td>Random Forest</td>
+      <td>$17,403</td>
+      <td>$14,348</td>
+      <td>-0.2806</td>
+    </tr>
+  </table>
+</section>
+
+<!-- FEATURE IMPORTANCE -->
+<section>
+  <h2>Top Feature Importance (Random Forest)</h2>
+  <table>
+    <tr><th>Feature</th><th>Score</th><th>Weight</th></tr>
+    <tr><td>Rolling 3-Month MA</td><td>0.452</td><td><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div></td></tr>
+    <tr><td>Sales Lag 1</td><td>0.263</td><td><div class="bar-bg"><div class="bar-fill" style="width:58%"></div></div></td></tr>
+    <tr><td>Time Index</td><td>0.100</td><td><div class="bar-bg"><div class="bar-fill" style="width:22%"></div></div></td></tr>
+    <tr><td>Rolling 6-Month MA</td><td>0.051</td><td><div class="bar-bg"><div class="bar-fill" style="width:11%"></div></div></td></tr>
+    <tr><td>Month Cosine</td><td>0.049</td><td><div class="bar-bg"><div class="bar-fill" style="width:11%"></div></div></td></tr>
+  </table>
+</section>
+
+<!-- 12-MONTH FORECAST -->
+<section>
+  <h2>12-Month Sales Forecast (2024)</h2>
+  <table>
+    <tr><th>Month</th><th>Forecast</th><th>90% Low</th><th>90% High</th></tr>
+    <tr class="forecast-row"><td>Jan 2024</td><td>$135,096</td><td>$123,036</td><td>$155,160</td></tr>
+    <tr class="forecast-row"><td>Feb 2024</td><td>$132,475</td><td>$122,593</td><td>$149,592</td></tr>
+    <tr class="forecast-row"><td>Mar 2024</td><td>$131,609</td><td>$123,651</td><td>$150,460</td></tr>
+    <tr class="forecast-row"><td>Apr 2024</td><td>$135,606</td><td>$124,198</td><td>$154,663</td></tr>
+    <tr class="forecast-row"><td>May 2024</td><td>$136,127</td><td>$124,611</td><td>$155,660</td></tr>
+    <tr class="forecast-row peak"><td>Jun 2024 ★</td><td>$136,297</td><td>$125,009</td><td>$155,660</td></tr>
+    <tr class="forecast-row"><td>Jul 2024</td><td>$135,695</td><td>$124,198</td><td>$154,663</td></tr>
+    <tr class="forecast-row"><td>Aug 2024</td><td>$135,384</td><td>$124,094</td><td>$154,530</td></tr>
+    <tr class="forecast-row"><td>Sep 2024</td><td>$128,823</td><td>$122,593</td><td>$143,128</td></tr>
+    <tr class="forecast-row"><td>Oct 2024</td><td>$127,903</td><td>$120,174</td><td>$143,128</td></tr>
+    <tr class="forecast-row"><td>Nov 2024</td><td>$127,548</td><td>$118,601</td><td>$143,128</td></tr>
+    <tr class="forecast-row"><td>Dec 2024</td><td>$127,952</td><td>$117,754</td><td>$143,128</td></tr>
+  </table>
+  <p style="font-size:13px; color:#888; margin-top:12px;">★ Peak month · Total annual forecast: <strong>$1,590,515</strong></p>
+</section>
+
+</body>
+</html>
